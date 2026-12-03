@@ -6,22 +6,19 @@ namespace BlaisePascal.Combattimento.Program
     {
         static void Main(string[] args)
         {
-            // Creazione di un personaggio non combattente
-            Character merchant = new Character("Barnaba il Mercante", 5);
+            Character merchant = new Character("Federico il chierico", 5);
             Console.WriteLine(merchant.Describe());
             Console.WriteLine(new string('-', 45));
 
-            // Creazione del party da battaglia tramite l'interfaccia comune
             List<IAttacker> battleParty = new List<IAttacker>
             {
                 new Sword("Acciaio", 95),
                 new MagicStaff("Legno antico", "Fuoco"),
-                new Warrior("Aragorn", 12)
+                new Warrior("Luciano", 12)
             };
 
             Console.WriteLine("INIZIO TURNO DI BATTAGLIA:\n");
 
-            // Simulazione del turno con Pattern Matching
             foreach (IAttacker attacker in battleParty)
             {
                 if (attacker is Character character)

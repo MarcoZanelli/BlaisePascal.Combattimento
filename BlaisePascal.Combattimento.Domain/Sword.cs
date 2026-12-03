@@ -17,5 +17,11 @@ namespace BlaisePascal.Combattimento.Domain
         {
             return $"Fendente con spada in {Material} lunga {BladeLength} cm!";
         }
+
+        
+        public override string GetActionDescription()
+        {
+            return $"La spada in {Material} è pronta per l'attacco!";
+        }
     }
 }

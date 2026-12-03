@@ -19,5 +19,11 @@ namespace BlaisePascal.Combattimento.Domain
         {
             return $"{Name} carica il nemico con un colpo corpo a corpo!";
         }
+
+
+        public string GetActionDescription()
+        {
+            return $"{Name} si prepara a combattere!";
+        }
     }
 }

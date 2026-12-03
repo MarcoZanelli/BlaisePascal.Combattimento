@@ -17,5 +17,10 @@ namespace BlaisePascal.Combattimento.Domain
         {
             return $"Lancio di incantesimo di {Element} dal bastone in {Material}!";
         }
+
+        public override string GetActionDescription()
+        {
+            return $"Il bastone magico in {Material} è pronto a lanciare un incantesimo di {Element}!";
+        }
     }
 }
