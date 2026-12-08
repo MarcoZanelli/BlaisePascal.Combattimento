@@ -4,10 +4,15 @@ using System.Text;
 
 namespace BlaisePascal.Combattimento.Domain
 {
-    public class Warrior : Character , IAttacker
+    public class Warrior : Character, IAttacker
     {
+        public int Stamina { get; private set; }
+
+        public bool CanAttack => Stamina >= 20;
+
         public Warrior(string name, int level) : base(name, level)
         {
+            Stamina = 100;
         }
 
         public override string Describe()
@@ -15,15 +20,18 @@ namespace BlaisePascal.Combattimento.Domain
             return $"Guerriero: {Name} (Livello {Level})";
         }
 
-        public string Attack()
+        public int Attack()
         {
-            return $"{Name} carica il nemico con un colpo corpo a corpo!";
-        }
+            if (!CanAttack)
+                return 0;
 
+            Stamina -= 20;
+            return Level * 8;
+        }
 
         public string GetActionDescription()
         {
-            return $"{Name} si prepara a combattere!";
+            return $"{Name} carica il nemico con un colpo corpo a corpo!";
         }
     }
 }

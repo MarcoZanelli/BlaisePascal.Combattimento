@@ -19,5 +19,5 @@ namespace BlaisePascal.Combattimento.Domain
         {
             return $"Personaggio: {Name} (Livello {Level})";
         }
-    } 
+    }
 }

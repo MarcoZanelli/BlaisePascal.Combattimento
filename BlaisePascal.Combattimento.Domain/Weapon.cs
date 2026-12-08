@@ -7,36 +7,17 @@ namespace BlaisePascal.Combattimento.Domain
     public abstract class Weapon : IAttacker
     {
         public string Material { get; protected set; }
+        public int Durability { get; protected set; }
+
+        public virtual bool CanAttack => Durability > 0;
 
         protected Weapon(string material, int durability)
         {
             Material = material;
-
-            Durability = durability;
+            Durability = Math.Max(0, durability);
         }
 
-        public virtual bool canAttack => Durability > 0;
-
-        public abstract string Attack();
-
+        public abstract int Attack();
         public abstract string GetActionDescription();
-
-        public int Durability
-        {
-            get; 
-            protected set
-            {
-                if (value < 0)
-                {
-                    throw new ArgumentOutOfRangeException("La durabilità non può essere negativa.");
-                }
-                else
-                {
-                    Durability = value;
-                }
-            }
-        }
-
-
     }
 }
